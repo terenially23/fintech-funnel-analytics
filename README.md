@@ -4,7 +4,11 @@ A fintech product-analytics project: model a neobank sign-up funnel, run an
 A/B test on a conversion incentive, and translate the result into a
 profitability decision — not just a metric.
 
-**[Live dashboard screenshot below]** · Built with Python, SQL (DuckDB), and Streamlit.
+Built with Python, SQL (DuckDB), and Streamlit.
+
+<!-- Add a screenshot of the running dashboard here, e.g.:
+![Dashboard screenshot](docs/dashboard-screenshot.png)
+-->
 
 ## The problem
 
@@ -89,3 +93,21 @@ pytest tests/
   sliders for incentive cost and LTV) rather than a single hard-coded
   number, since those assumptions are exactly what a stakeholder would want
   to stress-test.
+
+## Future work
+
+- Segment the incentive effect by cohort (country, sign-up week, plan tier)
+  instead of a single pooled A/B result — the uplift is unlikely to be
+  uniform across segments.
+- Replace the fixed-horizon z-test with a sequential/always-valid testing
+  approach, so the experiment could be monitored and stopped early in a
+  real deployment.
+- Replace the constant assumed LTV with a simple cohort-based LTV model
+  (e.g. observed 90-day revenue by cohort) instead of a single slider value.
+- Turn the one-off generation script into a small scheduled pipeline
+  (e.g. dbt or Airflow) if this were fed by a real, continuously-updating
+  event stream.
+- Deploy the dashboard (Streamlit Community Cloud) for a live, clickable
+  demo link rather than requiring a local `streamlit run`.
+- Extend the funnel beyond a single linear path to support branching /
+  re-entry (e.g. users who drop off and return weeks later).
