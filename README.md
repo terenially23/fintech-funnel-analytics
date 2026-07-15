@@ -1,5 +1,11 @@
 # Sign-up Funnel & Incentive Profitability Analytics
 
+<p align="center">
+  <a href="https://fintech-funnel-analytics-tlly23.streamlit.app/">
+    <img src="https://img.shields.io/badge/Live%20Demo-Open%20Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Live Demo">
+  </a>
+</p>
+
 A fintech product-analytics project: model a neobank sign-up funnel, run an
 A/B test on a conversion incentive, and translate the result into a
 profitability decision — not just a metric.
@@ -107,7 +113,8 @@ pytest tests/
 - Turn the one-off generation script into a small scheduled pipeline
   (e.g. dbt or Airflow) if this were fed by a real, continuously-updating
   event stream.
-- Deploy the dashboard (Streamlit Community Cloud) for a live, clickable
-  demo link rather than requiring a local `streamlit run`.
+- ~~Deploy the dashboard (Streamlit Community Cloud) for a live, clickable
+  demo link rather than requiring a local `streamlit run`.~~
+  **✅ Done (15/07/2026)** — [live demo](https://fintech-funnel-analytics-tlly23.streamlit.app/)
 - Extend the funnel beyond a single linear path to support branching /
   re-entry (e.g. users who drop off and return weeks later).
